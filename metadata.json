@@ -1,0 +1,6 @@
+{
+  "name": "Smart Dokan",
+  "description": "Offline-first Bengali accounting ledger for clothing shops in Bangladesh with sales, purchases, customer and supplier dues, optional stock variants, daily closing, profit reports, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

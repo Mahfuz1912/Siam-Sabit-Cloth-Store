@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Smart Dokan</string>
+    <string name="app_tagline">পোশাকের দোকানের ডিজিটাল হিসাব খাতা</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_sales">বিক্রি</string>
+    <string name="nav_purchases">ক্রয়</string>
+    <string name="nav_accounting">হিসাব</string>
+    <string name="nav_more">অন্যান্য</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="sync_now">এখনই সিঙ্ক করুন</string>
+    <string name="status_synced">সিঙ্কড</string>
+    <string name="status_pending">পেন্ডিং</string>
+    <string name="status_offline">অফলাইন</string>
+    <string name="status_failed">ব্যর্থ</string>
+</resources>

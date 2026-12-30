@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "ShopRecord": {
+      "title": "Smart Dokan Owner Record",
+      "description": "Owner-isolated accounting records synced idempotently from Room SQLite to Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "updatedAtMs": { "type": "integer" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "serverUpdatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/shopProfiles/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Shop profile metadata per owner."
+    },
+    "/users/{userId}/customers/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Customer ledger accounts per owner."
+    },
+    "/users/{userId}/suppliers/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Wholesale supplier accounts per owner."
+    },
+    "/users/{userId}/products/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Optional clothing catalog and stock records per owner."
+    },
+    "/users/{userId}/sales/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Sales invoices and return status per owner."
+    },
+    "/users/{userId}/purchases/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Wholesale purchase invoices per owner."
+    },
+    "/users/{userId}/customerPayments/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Customer due collections and advances per owner."
+    },
+    "/users/{userId}/supplierPayments/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Supplier debt repayments and advances per owner."
+    },
+    "/users/{userId}/expenses/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Shop operating expenses per owner."
+    },
+    "/users/{userId}/additionalIncomes/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Non-sales additional income records per owner."
+    },
+    "/users/{userId}/dailyClosings/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Daily closing reconciliation snapshots per owner."
+    },
+    "/users/{userId}/ledgerEntries/{docId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Immutable double-effect ledger audit entries per owner."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidOwnedRecord(userId, data) {
+      return data.ownerUid is string &&
+             data.ownerUid == userId &&
+             data.ownerUid == request.auth.uid &&
+             data.serverUpdatedAt is timestamp &&
+             data.serverUpdatedAt <= request.time &&
+             (!('updatedAtMs' in data) || data.updatedAtMs is int);
+    }
+
+    function isValidShopCollection(collectionName) {
+      return collectionName in [
+        'shopProfiles',
+        'customers',
+        'suppliers',
+        'products',
+        'sales',
+        'purchases',
+        'customerPayments',
+        'supplierPayments',
+        'expenses',
+        'additionalIncomes',
+        'dailyClosings',
+        'ledgerEntries'
+      ];
+    }
+
+    // Owner-isolated subcollections matching FirestoreSyncService paths 1:1
+    match /users/{userId}/{collectionName}/{docId} {
+      allow get: if isOwner(userId) && isValidShopCollection(collectionName) && isValidId(docId);
+      allow list: if isOwner(userId) && isValidShopCollection(collectionName);
+
+      allow create: if isOwner(userId) &&
+                       isValidShopCollection(collectionName) &&
+                       isValidId(docId) &&
+                       isValidOwnedRecord(userId, incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidShopCollection(collectionName) &&
+                       isValidId(docId) &&
+                       isValidOwnedRecord(userId, incoming()) &&
+                       incoming().ownerUid == existing().ownerUid;
+
+      allow delete: if false; // Preserve immutable accounting records in cloud
+    }
+  }
+}
